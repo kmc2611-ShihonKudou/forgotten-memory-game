@@ -1,0 +1,140 @@
+:root {
+  color-scheme: dark;
+  --bg: #07080c;
+  --panel: #11141d;
+  --ink: #edf2f7;
+  --muted: #8d99aa;
+  --line: #2a3142;
+  --accent: #9b1c31;
+  --accent-dark: #68111f;
+  --shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 50% 18%, rgba(70, 76, 98, 0.35), transparent 30%),
+    linear-gradient(180deg, #121521 0%, #05060a 100%);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.game-shell {
+  width: min(100%, 1040px);
+  display: grid;
+  gap: 12px;
+}
+
+.statusbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+}
+
+.statusbar div,
+.statusbar button {
+  min-height: 64px;
+  padding: 10px 16px;
+  background: rgba(17, 20, 29, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.statusbar div {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+}
+
+.statusbar span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.statusbar strong {
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.statusbar button,
+.action {
+  min-width: 104px;
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent-dark);
+  font-weight: 800;
+}
+
+canvas {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: #080a0f;
+  border: 1px solid #30364a;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.controls {
+  display: grid;
+  justify-content: center;
+  gap: 8px;
+}
+
+.controls div {
+  display: flex;
+  gap: 8px;
+}
+
+.control {
+  min-width: 54px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
+.control:active,
+.control.pressed {
+  transform: translateY(1px);
+  background: #1b2130;
+}
+
+.action:active,
+.action.pressed,
+.statusbar button:active {
+  background: var(--accent-dark);
+}
+
+@media (max-width: 620px) {
+  body {
+    padding: 10px;
+  }
+
+  .statusbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .statusbar button {
+    grid-column: 1 / -1;
+    min-height: 44px;
+  }
+}
